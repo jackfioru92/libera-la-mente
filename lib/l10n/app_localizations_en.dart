@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Libera la Mente';
+  String get appName => 'Oasi';
 
   @override
   String get mixerTitle => 'Sound mixer';
@@ -74,7 +74,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeIndie =>
-      'Libera la Mente is an independent project, made by one person. It is free, forever, with no ads and no account, and it will stay that way. If it does you good, a small contribution — whatever you like — helps cover the costs. If not, that is perfectly fine too.';
+      'Oasi is an independent project, made by one person. It is free, forever, with no ads and no account, and it will stay that way. If it does you good, a small contribution — whatever you like — helps cover the costs. If not, that is perfectly fine too.';
 
   @override
   String get continueFree => 'Continue for free';
@@ -95,7 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabListen => 'Listen';
 
   @override
-  String get tabOasis => 'Oasis';
+  String get tabOasis => 'Journal';
 
   @override
   String get greetingNight => 'Good night';
@@ -420,7 +420,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close => 'Close';
 
   @override
-  String get oasisTitle => 'My Oasis';
+  String get oasisTitle => 'My journal';
 
   @override
   String get statSessions => 'sessions';
@@ -545,7 +545,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoText =>
-      'Libera la Mente is free, with no account and no ads. No data leaves your phone.\n\nSounds are YouTube videos embedded with the official player: they remain the property of their creators. Pills marked \"inspired by\" paraphrase the ideas of the books cited; they are not verbatim quotes.';
+      'Oasi is free, with no account and no ads. No data leaves your phone.\n\nSounds are YouTube videos embedded with the official player: they remain the property of their creators. Pills marked \"inspired by\" paraphrase the ideas of the books cited; they are not verbatim quotes.';
 
   @override
   String get buyMeCoffee => 'Buy me a coffee';

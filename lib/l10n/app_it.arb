@@ -1,6 +1,6 @@
 {
   "@@locale": "it",
-  "appName": "Libera la Mente",
+  "appName": "Oasi",
   "mixerTitle": "Mixer di suoni",
   "mixerSubtitle": "Suoni generati, senza copyright: funzionano offline e a schermo spento, anche insieme a un video.",
   "mixerCardDesc": "Pioggia, fuoco, vento, rumore bianco: crea il tuo sottofondo",
@@ -20,7 +20,7 @@
   "presetStorm": "Temporale",
   "supportTitle": "Ti è stato utile?",
   "welcomeTagline": "Un minuto per calmare la mente: respiro quadrato, una pillola al giorno, suoni per dormire.",
-  "welcomeIndie": "Libera la Mente è un progetto indipendente, fatto da una persona sola. È gratis, per sempre, senza pubblicità né account, e lo resterà. Se ti fa bene, un piccolo contributo — quanto vuoi tu — aiuta a coprire i costi. Se no, va benissimo lo stesso.",
+  "welcomeIndie": "Oasi è un progetto indipendente, fatto da una persona sola. È gratis, per sempre, senza pubblicità né account, e lo resterà. Se ti fa bene, un piccolo contributo — quanto vuoi tu — aiuta a coprire i costi. Se no, va benissimo lo stesso.",
   "continueFree": "Continua gratis",
   "last4Weeks": "Ultime 4 settimane",
   "weekdayLetters": "LMMGVSD",
@@ -28,7 +28,7 @@
   "tabToday": "Oggi",
   "tabBreathe": "Respira",
   "tabListen": "Ascolta",
-  "tabOasis": "Oasi",
+  "tabOasis": "Diario",
 
   "greetingNight": "Buonanotte",
   "greetingMorning": "Buongiorno",
@@ -146,7 +146,7 @@
   "oneHourHalf": "1 ora e mezza",
   "close": "Chiudi",
 
-  "oasisTitle": "La mia Oasi",
+  "oasisTitle": "Il mio diario",
   "statSessions": "sessioni",
   "statMinutes": "minuti",
   "statStreak": "giorni di fila",
@@ -185,7 +185,7 @@
   "language": "Lingua",
   "languageSystem": "Sistema",
   "info": "Info",
-  "infoText": "Libera la Mente è gratuita, senza account e senza pubblicità. Nessun dato lascia il telefono.\n\nI suoni sono video YouTube incorporati con il player ufficiale: restano di proprietà dei rispettivi creatori. Le pillole \"ispirate a\" sono parafrasi delle idee dei libri citati, non citazioni letterali.",
+  "infoText": "Oasi è gratuita, senza account e senza pubblicità. Nessun dato lascia il telefono.\n\nI suoni sono video YouTube incorporati con il player ufficiale: restano di proprietà dei rispettivi creatori. Le pillole \"ispirate a\" sono parafrasi delle idee dei libri citati, non citazioni letterali.",
   "buyMeCoffee": "Offrimi un caffè",
   "donateHint": "Se l'app ti aiuta, un caffè aiuta me a tenerla gratuita e senza pubblicità.",
   "contactMe": "Scrivimi",

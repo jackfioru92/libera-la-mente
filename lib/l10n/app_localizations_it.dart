@@ -10,7 +10,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appName => 'Libera la Mente';
+  String get appName => 'Oasi';
 
   @override
   String get mixerTitle => 'Mixer di suoni';
@@ -74,7 +74,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get welcomeIndie =>
-      'Libera la Mente è un progetto indipendente, fatto da una persona sola. È gratis, per sempre, senza pubblicità né account, e lo resterà. Se ti fa bene, un piccolo contributo — quanto vuoi tu — aiuta a coprire i costi. Se no, va benissimo lo stesso.';
+      'Oasi è un progetto indipendente, fatto da una persona sola. È gratis, per sempre, senza pubblicità né account, e lo resterà. Se ti fa bene, un piccolo contributo — quanto vuoi tu — aiuta a coprire i costi. Se no, va benissimo lo stesso.';
 
   @override
   String get continueFree => 'Continua gratis';
@@ -95,7 +95,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tabListen => 'Ascolta';
 
   @override
-  String get tabOasis => 'Oasi';
+  String get tabOasis => 'Diario';
 
   @override
   String get greetingNight => 'Buonanotte';
@@ -420,7 +420,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get close => 'Chiudi';
 
   @override
-  String get oasisTitle => 'La mia Oasi';
+  String get oasisTitle => 'Il mio diario';
 
   @override
   String get statSessions => 'sessioni';
@@ -546,7 +546,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get infoText =>
-      'Libera la Mente è gratuita, senza account e senza pubblicità. Nessun dato lascia il telefono.\n\nI suoni sono video YouTube incorporati con il player ufficiale: restano di proprietà dei rispettivi creatori. Le pillole \"ispirate a\" sono parafrasi delle idee dei libri citati, non citazioni letterali.';
+      'Oasi è gratuita, senza account e senza pubblicità. Nessun dato lascia il telefono.\n\nI suoni sono video YouTube incorporati con il player ufficiale: restano di proprietà dei rispettivi creatori. Le pillole \"ispirate a\" sono parafrasi delle idee dei libri citati, non citazioni letterali.';
 
   @override
   String get buyMeCoffee => 'Offrimi un caffè';

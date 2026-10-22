@@ -1,8 +1,8 @@
 ---
-title: Libera la Mente
+title: Oasi
 ---
 
-# Libera la Mente
+# Oasi
 
 Respiro quadrato, pillole di calma e ASMR. Gratis, senza account, senza pubblicità.
 

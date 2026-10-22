@@ -1,7 +1,7 @@
 # Scheda Google Play — Italiano
 
 ## Nome app (max 30)
-Libera la Mente
+Oasi: respira e calma la mente
 
 ## Descrizione breve (max 80)
 Respiro quadrato, pillole di calma e ASMR. Gratis, senza account né pubblicità.

@@ -7,7 +7,7 @@
         </intent>
     </queries>
     <application
-        android:label="Libera la Mente"
+        android:label="Oasi"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -1,7 +1,7 @@
 # Google Play listing — English
 
 ## App name (max 30)
-Libera la Mente
+Oasi: box breathing and calm
 
 ## Short description (max 80)
 Box breathing, calm pills and ASMR. Free, no account, no ads.

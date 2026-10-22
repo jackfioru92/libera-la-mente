@@ -583,7 +583,7 @@ class _DonateCard extends StatelessWidget {
                   Uri(
                     scheme: 'mailto',
                     path: kContactEmail,
-                    queryParameters: {'subject': 'Libera la Mente'},
+                    queryParameters: {'subject': 'Oasi'},
                   ),
                 ),
                 icon: const Icon(Icons.mail_outline, color: AppColors.accent),

@@ -18,6 +18,6 @@ final String kDonateUrl = Uri.https('www.paypal.com', '/cgi-bin/webscr', {
   'cmd': '_xclick',
   'business': kContactEmail,
   'currency_code': 'EUR',
-  'item_name': 'Un caffè per Libera la Mente',
+  'item_name': 'Un caffè per Oasi',
   'no_shipping': '1',
 }).toString();

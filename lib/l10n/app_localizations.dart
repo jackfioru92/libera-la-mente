@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In it, this message translates to:
-  /// **'Libera la Mente'**
+  /// **'Oasi'**
   String get appName;
 
   /// No description provided for @mixerTitle.
@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeIndie.
   ///
   /// In it, this message translates to:
-  /// **'Libera la Mente è un progetto indipendente, fatto da una persona sola. È gratis, per sempre, senza pubblicità né account, e lo resterà. Se ti fa bene, un piccolo contributo — quanto vuoi tu — aiuta a coprire i costi. Se no, va benissimo lo stesso.'**
+  /// **'Oasi è un progetto indipendente, fatto da una persona sola. È gratis, per sempre, senza pubblicità né account, e lo resterà. Se ti fa bene, un piccolo contributo — quanto vuoi tu — aiuta a coprire i costi. Se no, va benissimo lo stesso.'**
   String get welcomeIndie;
 
   /// No description provided for @continueFree.
@@ -263,7 +263,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabOasis.
   ///
   /// In it, this message translates to:
-  /// **'Oasi'**
+  /// **'Diario'**
   String get tabOasis;
 
   /// No description provided for @greetingNight.
@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @oasisTitle.
   ///
   /// In it, this message translates to:
-  /// **'La mia Oasi'**
+  /// **'Il mio diario'**
   String get oasisTitle;
 
   /// No description provided for @statSessions.
@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoText.
   ///
   /// In it, this message translates to:
-  /// **'Libera la Mente è gratuita, senza account e senza pubblicità. Nessun dato lascia il telefono.\n\nI suoni sono video YouTube incorporati con il player ufficiale: restano di proprietà dei rispettivi creatori. Le pillole \"ispirate a\" sono parafrasi delle idee dei libri citati, non citazioni letterali.'**
+  /// **'Oasi è gratuita, senza account e senza pubblicità. Nessun dato lascia il telefono.\n\nI suoni sono video YouTube incorporati con il player ufficiale: restano di proprietà dei rispettivi creatori. Le pillole \"ispirate a\" sono parafrasi delle idee dei libri citati, non citazioni letterali.'**
   String get infoText;
 
   /// No description provided for @buyMeCoffee.

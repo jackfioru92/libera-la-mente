@@ -43,5 +43,5 @@ def feature(title, subtitle, tagline, out):
 
 if __name__=='__main__':
     Image.open('assets/icon/icon.png').convert('RGB').resize((512,512), Image.LANCZOS).save('store/icon-512.png')
-    feature('Libera la Mente','Respiro quadrato · Pillole · ASMR','Gratis, senza account, senza pubblicità','store/feature-graphic-1024x500.png')
-    feature('Libera la Mente','Box breathing · Pills · ASMR','Free, no account, no ads','store/feature-graphic-1024x500-en.png')
+    feature('Oasi','Respiro quadrato · Pillole · ASMR','Gratis, senza account, senza pubblicità','store/feature-graphic-1024x500.png')
+    feature('Oasi','Box breathing · Pills · ASMR','Free, no account, no ads','store/feature-graphic-1024x500-en.png')

@@ -1,4 +1,4 @@
-# Libera la Mente
+# Oasi
 
 App Flutter (iOS + Android) per calmare la mente in un minuto: **respirazione
 quadrata**, **pillole scritte** e **ASMR da YouTube**. Gratuita, senza account,

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Libera la Mente",
+  "appName": "Oasi",
   "mixerTitle": "Sound mixer",
   "mixerSubtitle": "Generated, copyright-free sounds: they work offline and with the screen off, even alongside a video.",
   "mixerCardDesc": "Rain, fire, wind, white noise: build your own background",
@@ -20,7 +20,7 @@
   "presetStorm": "Storm",
   "supportTitle": "Was this helpful?",
   "welcomeTagline": "One minute to calm your mind: box breathing, a daily pill, sounds for sleep.",
-  "welcomeIndie": "Libera la Mente is an independent project, made by one person. It is free, forever, with no ads and no account, and it will stay that way. If it does you good, a small contribution — whatever you like — helps cover the costs. If not, that is perfectly fine too.",
+  "welcomeIndie": "Oasi is an independent project, made by one person. It is free, forever, with no ads and no account, and it will stay that way. If it does you good, a small contribution — whatever you like — helps cover the costs. If not, that is perfectly fine too.",
   "continueFree": "Continue for free",
   "last4Weeks": "Last 4 weeks",
   "weekdayLetters": "MTWTFSS",
@@ -28,7 +28,7 @@
   "tabToday": "Today",
   "tabBreathe": "Breathe",
   "tabListen": "Listen",
-  "tabOasis": "Oasis",
+  "tabOasis": "Journal",
 
   "greetingNight": "Good night",
   "greetingMorning": "Good morning",
@@ -136,7 +136,7 @@
   "oneHourHalf": "1½ hours",
   "close": "Close",
 
-  "oasisTitle": "My Oasis",
+  "oasisTitle": "My journal",
   "statSessions": "sessions",
   "statMinutes": "minutes",
   "statStreak": "day streak",
@@ -175,7 +175,7 @@
   "language": "Language",
   "languageSystem": "System",
   "info": "About",
-  "infoText": "Libera la Mente is free, with no account and no ads. No data leaves your phone.\n\nSounds are YouTube videos embedded with the official player: they remain the property of their creators. Pills marked \"inspired by\" paraphrase the ideas of the books cited; they are not verbatim quotes.",
+  "infoText": "Oasi is free, with no account and no ads. No data leaves your phone.\n\nSounds are YouTube videos embedded with the official player: they remain the property of their creators. Pills marked \"inspired by\" paraphrase the ideas of the books cited; they are not verbatim quotes.",
   "buyMeCoffee": "Buy me a coffee",
   "donateHint": "If the app helps you, a coffee helps me keep it free and ad-free.",
   "contactMe": "Write to me",

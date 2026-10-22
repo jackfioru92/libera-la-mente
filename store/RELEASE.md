@@ -35,7 +35,7 @@ Dopo un paio di minuti l'URL da usare nella console è:
 1. **Account sviluppatore** (play.google.com/console): 25 $ una tantum; per un account personale Google
    chiede verifica identità e, dal 2024, **un test chiuso con almeno 12 tester per 14 giorni**
    prima di poter pubblicare in produzione. Mettilo in conto: Internal → Closed test → Production.
-2. **Crea app**: nome "Libera la Mente", lingua predefinita Italiano, App, Gratuita.
+2. **Crea app**: nome "Oasi: respira e calma la mente" (rinominata il 22/10/2026, prima era "Libera la Mente"), lingua predefinita Italiano, App, Gratuita.
 3. **Configurazione app → Contenuto dell'app**, compilare:
    - *Norme sulla privacy*: l'URL del punto 1.
    - *Accesso all'app*: tutte le funzionalità disponibili senza accesso speciale.
