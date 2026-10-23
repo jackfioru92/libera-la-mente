@@ -34,15 +34,9 @@ Health & Fitness
 ## Suggested tags
 meditation, breathing, anxiety, sleep, ASMR, relaxation, mindfulness
 
-## Release notes (v1.1.4)
-What's new in 1.1:
-• Sound mixer: rain, fire, wind, white/pink/brown noise — copyright-free, works with the screen off and alongside a video
-• Haptic metronome: a tap every second of Inhale and Exhale, to breathe with your eyes closed
-• Last-4-weeks calendar in Oasis
-• 36 new ASMR videos and two categories: Book pages, Cat purring
-• 26 new pills (Marcus Aurelius, Seneca, Lao Tzu, Puddicombe…)
-• 19 new morning pills (Seneca, Van Gogh, Stevenson, Hawthorne…)
-• More reliable vibration on Android (dedicated vibration engine) and refreshed icon
-• 85 new pills from the philosophical calendars (Marcus Aurelius, Seneca, Keller, Mandela, Wilde…) → over 190 in total
-• 58 new videos: scissors-only haircuts (SWITCHSCISSORS, CalmCuts), Angelo Shoe Shine, and three new categories: Japanese barber, Summer night, Train ride → 160 in total
-• Breathe: fixed layout with the expanded video player
+## Release notes (v1.2.0)
+The app is now called **Oasi**.
+
+It used to be "Libera la Mente": same app, same icon, new name. Nothing to redo — your saved pills, favourite sounds and day streak are all still there.
+
+One other change: the "Oasis" tab is now called "Journal", because with the app itself named Oasi there were two of them.

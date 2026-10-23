@@ -34,15 +34,9 @@ Salute e fitness
 ## Tag suggeriti
 meditazione, respirazione, ansia, sonno, ASMR, rilassamento, mindfulness
 
-## Note di rilascio (v1.1.4)
-Novità 1.1:
-• Mixer di suoni: pioggia, fuoco, vento, rumore bianco/rosa/marrone, senza copyright, anche a schermo spento e insieme a un video
-• Metronomo tattile: un tocco a ogni secondo di Inspira ed Espira, per respirare a occhi chiusi
-• Calendario delle ultime 4 settimane in Oasi
-• 36 nuovi video ASMR e due categorie: Pagine di libri, Fusa di gatto
-• 26 nuove pillole (Marco Aurelio, Seneca, Lao Tzu, Puddicombe…)
-• 19 nuove pillole del mattino (Seneca, Van Gogh, Stevenson, Hawthorne…)
-• Vibrazione più affidabile su Android (motore di vibrazione dedicato) e icona rinnovata
-• 85 nuove pillole dai calendari filosofici (Marco Aurelio, Seneca, Keller, Mandela, Wilde…) → oltre 190 in tutto
-• 58 nuovi video: taglio solo forbici (SWITCHSCISSORS, CalmCuts), Angelo Shoe Shine, e tre categorie nuove: Barbiere giapponese, Notte d'estate, Viaggio in treno → 160 in tutto
-• Respira: layout corretto con il lettore video espanso
+## Note di rilascio (v1.2.0)
+L'app si chiama **Oasi**.
+
+Era «Libera la Mente»: stessa app, stessa icona, nome nuovo — quello di prima era il titolo italiano di un libro, meglio non creare confusione. Non devi rifare niente: le tue pillole salvate, i suoni preferiti e i giorni di fila restano dove sono.
+
+L'unica altra differenza: la scheda «Oasi» ora si chiama «Diario», perché con l'app che si chiama Oasi c'erano due Oasi.
