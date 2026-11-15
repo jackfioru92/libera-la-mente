@@ -30,6 +30,8 @@ class AppPrefs extends ChangeNotifier {
   static const _kMixer = 'mixer_volumes';
   static const _kDays = 'session_days';
   static const _kSupport = 'support_asked';
+  static const _kReviewAsks = 'review_asks';
+  static const _kReviewLast = 'review_last';
 
   static Future<AppPrefs> load() async {
     final p = await SharedPreferences.getInstance();
@@ -151,6 +153,39 @@ class AppPrefs extends ChangeNotifier {
 
   Future<void> setSupportAsked() async {
     await _p.setBool(_kSupport, true);
+    notifyListeners();
+  }
+
+  // ------------------------------------------------------- voto sul Play Store
+  /// Sessioni completate a cui ha senso proporre il voto. La prima e' la
+  /// terza: alla prima si parla gia' del contributo, e due richieste di fila
+  /// sono una richiesta di troppo.
+  static const _reviewMilestones = [3, 15, 40];
+
+  int get _reviewAsks => _p.getInt(_kReviewAsks) ?? 0;
+
+  /// True quando si puo' aprire la finestra di Play per il voto: solo alle
+  /// soglie qui sopra, al massimo tre volte in tutta la vita dell'app e mai
+  /// due volte entro due mesi.
+  ///
+  /// Play decide comunque da se' se mostrarla davvero e non dice mai se
+  /// l'utente ha votato: il contatore serve solo a non sprecare le poche
+  /// occasioni che concede.
+  bool get canAskReview {
+    final asks = _reviewAsks;
+    if (asks >= _reviewMilestones.length) return false;
+    if (totalSessions < _reviewMilestones[asks]) return false;
+    final last = _p.getInt(_kReviewLast) ?? 0;
+    if (last == 0) return true;
+    final giorni = DateTime.now()
+        .difference(DateTime.fromMillisecondsSinceEpoch(last))
+        .inDays;
+    return giorni >= 60;
+  }
+
+  Future<void> setReviewAsked() async {
+    await _p.setInt(_kReviewAsks, _reviewAsks + 1);
+    await _p.setInt(_kReviewLast, DateTime.now().millisecondsSinceEpoch);
     notifyListeners();
   }
 

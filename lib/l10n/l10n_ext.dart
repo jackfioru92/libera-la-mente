@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../data/pacchetti.dart';
 import '../models/models.dart';
 import 'app_localizations.dart';
 
@@ -56,13 +57,14 @@ extension L10nData on AppLocalizations {
     _ => catMineDesc,
   };
 
-  String sceneName(String id) => switch (id) {
+  String sceneName(String id, [String lang = 'it']) => switch (id) {
     'alba' => sceneDawn,
     'pioggia' => sceneRain,
     'foresta' => sceneForest,
     'notte' => sceneNight,
     'oceano' => sceneOcean,
-    _ => sceneLavender,
+    'lavanda' => sceneLavender,
+    _ => nomeVocePacchetto(id, TipoPacchetto.sfondi, lang) ?? sceneLavender,
   };
 
   String moodName(String id) => switch (id) {
@@ -74,13 +76,17 @@ extension L10nData on AppLocalizations {
     _ => moodDistracted,
   };
 
-  String mixerSoundName(String id) => switch (id) {
+  /// Nome di un suono del mixer. Quelli dei pacchetti non stanno negli ARB
+  /// ma nel catalogo, insieme al resto del pacchetto: cosi' per aggiungerne
+  /// uno si tocca un file solo.
+  String mixerSoundName(String id, [String lang = 'it']) => switch (id) {
     'pioggia' => mixerRain,
     'fuoco' => mixerFire,
     'vento' => mixerWind,
     'bianco' => mixerWhite,
     'rosa' => mixerPink,
-    _ => mixerBrown,
+    'marrone' => mixerBrown,
+    _ => nomeVocePacchetto(id, TipoPacchetto.suoni, lang) ?? mixerBrown,
   };
 
   String mixerPresetName(String id) => switch (id) {

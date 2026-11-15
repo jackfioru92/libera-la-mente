@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Testo con una versione per lingua. Le lingue supportate oggi sono
-/// italiano e inglese; per aggiungerne altre basta [more] (es. `{'es': ...}`),
-/// con l'inglese come fallback.
+/// Testo con una versione per lingua. Italiano e inglese sono posizionali,
+/// le altre stanno in [more] (oggi `es`, `pt`, `fr`), con l'inglese come
+/// fallback per qualunque lingua che manchi.
 class LText {
   const LText(this.it, this.en, {this.more = const {}});
   const LText.same(String s) : it = s, en = s, more = const {};
@@ -150,6 +150,7 @@ class CalmSceneDef {
     required this.blob,
     required this.prompt,
     this.foto = false,
+    this.pacchetto,
   });
 
   /// Chiave stabile: `alba` per la versione a colori, `foto_alba` per quella
@@ -158,6 +159,11 @@ class CalmSceneDef {
 
   /// True se questa variante mostra l'immagine sopra il gradiente.
   final bool foto;
+
+  /// Id del pacchetto da cui arriva l'immagine; null se e' dentro l'app.
+  /// Quando c'e', il file sta su disco e non fra gli asset: vedi
+  /// `GestorePacchetti.immagineScena`.
+  final String? pacchetto;
 
   /// Id della scena base (senza il prefisso `foto_`).
   String get baseId => foto ? id.substring(5) : id;
@@ -169,6 +175,7 @@ class CalmSceneDef {
     blob: blob,
     prompt: prompt,
     foto: true,
+    pacchetto: pacchetto,
   );
 
   /// Tre colori dall'alto verso il basso.
@@ -180,7 +187,11 @@ class CalmSceneDef {
   /// Prompt suggerito per generare l'immagine con l'IA.
   final String prompt;
 
+  /// Dove sta l'immagine dentro l'app (vale solo se [pacchetto] e' null).
   String get asset => 'assets/images/scene_$baseId.jpg';
+
+  /// Come si chiama il file dentro il pacchetto scaricato.
+  String get fileScaricato => 'scena_$baseId.jpg';
 }
 
 /// Stato d'animo → combinazione consigliata di scena, suono e ritmo.
@@ -201,4 +212,53 @@ class Mood {
 
   /// Secondi per lato del quadrato.
   final int lato;
+}
+
+
+/// Che cosa aggiunge un pacchetto.
+enum TipoPacchetto { suoni, sfondi }
+
+/// Un contenuto dentro un pacchetto: un suono del mixer o una scena.
+class VocePacchetto {
+  const VocePacchetto({
+    required this.id,
+    required this.file,
+    required this.nome,
+    this.icona,
+  });
+
+  /// Chiave stabile: per i suoni e' l'id del [MixerSound], per gli sfondi
+  /// l'id della scena senza il prefisso `foto_`.
+  final String id;
+
+  /// Nome del file dentro il pacchetto.
+  final String file;
+
+  final LText nome;
+
+  /// Solo per i suoni: l'icona nel mixer.
+  final IconData? icona;
+}
+
+/// Un gruppo di contenuti che si scarica dopo l'installazione.
+///
+/// Tenerli fuori dall'APK ha due effetti: l'app resta piccola per chi non li
+/// vuole, e i contenuti si possono aggiungere senza pubblicare una versione
+/// nuova sullo store.
+class Pacchetto {
+  const Pacchetto({
+    required this.id,
+    required this.nome,
+    required this.descrizione,
+    required this.tipo,
+    required this.icona,
+    required this.voci,
+  });
+
+  final String id;
+  final LText nome;
+  final LText descrizione;
+  final TipoPacchetto tipo;
+  final IconData icona;
+  final List<VocePacchetto> voci;
 }

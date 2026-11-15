@@ -6,7 +6,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
 import 'app_localizations_it.dart';
+import 'app_localizations_pt.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,7 +98,10 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
     Locale('it'),
+    Locale('pt'),
   ];
 
   /// No description provided for @appName.
@@ -1171,6 +1177,180 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Aggiunto: {title}'**
   String addedWithTitle(String title);
+
+  /// No description provided for @segnalaTitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Qualcosa non va?'**
+  String get segnalaTitolo;
+
+  /// No description provided for @segnalaHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivimi: rispondo io, non un servizio clienti. Se è un difetto lo sistemo.'**
+  String get segnalaHint;
+
+  /// No description provided for @segnalaAzione.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnala un problema'**
+  String get segnalaAzione;
+
+  /// No description provided for @segnalaOggetto.
+  ///
+  /// In it, this message translates to:
+  /// **'Oasi — qualcosa non va'**
+  String get segnalaOggetto;
+
+  /// No description provided for @segnalaInvito.
+  ///
+  /// In it, this message translates to:
+  /// **'Raccontami cosa è successo: cosa stavi facendo e cosa ti aspettavi invece. Più sei preciso, prima lo sistemo.'**
+  String get segnalaInvito;
+
+  /// No description provided for @segnalaAmbiente.
+  ///
+  /// In it, this message translates to:
+  /// **'Inviato da'**
+  String get segnalaAmbiente;
+
+  /// No description provided for @segnalaNoMail.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna app di posta su questo telefono. Scrivimi a {email}'**
+  String segnalaNoMail(Object email);
+
+  /// No description provided for @voiceNoneAiuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivimi quale lingua ti serve: provo a farla funzionare.'**
+  String get voiceNoneAiuto;
+
+  /// No description provided for @packsOpen.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi suoni e sfondi'**
+  String get packsOpen;
+
+  /// No description provided for @packsOpenHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Campana tibetana, gong, scene d\'Oriente: si scaricano a parte, quando vuoi.'**
+  String get packsOpenHint;
+
+  /// No description provided for @packsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Suoni e sfondi'**
+  String get packsTitle;
+
+  /// No description provided for @packsSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Contenuti in più, fuori dall\'app: si scaricano solo se li vuoi, così chi non li vuole non se li porta dietro. Sono gratis come tutto il resto.'**
+  String get packsSubtitle;
+
+  /// No description provided for @packsDownload.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica'**
+  String get packsDownload;
+
+  /// No description provided for @packsDownloading.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico…'**
+  String get packsDownloading;
+
+  /// No description provided for @packsInstalled.
+  ///
+  /// In it, this message translates to:
+  /// **'Sul telefono'**
+  String get packsInstalled;
+
+  /// No description provided for @packsRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimuovi'**
+  String get packsRemove;
+
+  /// No description provided for @packsRemoveTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimuovere «{nome}»?'**
+  String packsRemoveTitle(String nome);
+
+  /// No description provided for @packsRemoveBody.
+  ///
+  /// In it, this message translates to:
+  /// **'I file vengono cancellati dal telefono. Puoi riscaricarli quando vuoi.'**
+  String get packsRemoveBody;
+
+  /// No description provided for @packsSize.
+  ///
+  /// In it, this message translates to:
+  /// **'{mb} MB'**
+  String packsSize(String mb);
+
+  /// No description provided for @packsErrorNet.
+  ///
+  /// In it, this message translates to:
+  /// **'Non sono riuscito a scaricare. Controlla la connessione e riprova.'**
+  String get packsErrorNet;
+
+  /// No description provided for @packsErrorCheck.
+  ///
+  /// In it, this message translates to:
+  /// **'Il file è arrivato danneggiato. Riprova.'**
+  String get packsErrorCheck;
+
+  /// No description provided for @packsErrorDisk.
+  ///
+  /// In it, this message translates to:
+  /// **'Non c’è abbastanza spazio sul telefono.'**
+  String get packsErrorDisk;
+
+  /// No description provided for @packsRetry.
+  ///
+  /// In it, this message translates to:
+  /// **'Riprova'**
+  String get packsRetry;
+
+  /// No description provided for @packsWhereSounds.
+  ///
+  /// In it, this message translates to:
+  /// **'Entrano nel mixer, nella scheda Ascolta.'**
+  String get packsWhereSounds;
+
+  /// No description provided for @packsWhereScenes.
+  ///
+  /// In it, this message translates to:
+  /// **'Entrano fra le scene, nella scheda Respira.'**
+  String get packsWhereScenes;
+
+  /// No description provided for @packsDone.
+  ///
+  /// In it, this message translates to:
+  /// **'«{nome}» è sul telefono.'**
+  String packsDone(String nome);
+
+  /// No description provided for @packsThanksTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Grazie'**
+  String get packsThanksTitle;
+
+  /// No description provided for @packsThanksBody.
+  ///
+  /// In it, this message translates to:
+  /// **'«{nome}» è già sul telefono ed è tuo: questo pannello non sblocca niente, è solo un grazie. Oasi la faccio da solo, nel tempo libero, e resta gratis e senza pubblicità. Se ti va, offrimi un caffè.'**
+  String packsThanksBody(String nome);
+
+  /// No description provided for @packsSkip.
+  ///
+  /// In it, this message translates to:
+  /// **'Salta'**
+  String get packsSkip;
 }
 
 class _AppLocalizationsDelegate
@@ -1184,7 +1364,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'it'].contains(locale.languageCode);
+      <String>['en', 'es', 'fr', 'it', 'pt'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1195,8 +1375,14 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
     case 'it':
       return AppLocalizationsIt();
+    case 'pt':
+      return AppLocalizationsPt();
   }
 
   throw FlutterError(

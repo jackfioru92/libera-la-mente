@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'asmr_player.dart';
+import 'pacchetti.dart';
 import 'prefs.dart';
 import 'sound_mixer.dart';
 import 'voice_guide.dart';
@@ -58,6 +59,7 @@ class AppScope extends InheritedWidget {
     required this.images,
     required this.voice,
     required this.mixer,
+    required this.pacchetti,
     required super.child,
   });
 
@@ -67,6 +69,7 @@ class AppScope extends InheritedWidget {
   final SceneImages images;
   final VoiceGuide voice;
   final SoundMixer mixer;
+  final GestorePacchetti pacchetti;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -81,5 +84,6 @@ class AppScope extends InheritedWidget {
       nav != oldWidget.nav ||
       images != oldWidget.images ||
       voice != oldWidget.voice ||
-      mixer != oldWidget.mixer;
+      mixer != oldWidget.mixer ||
+      pacchetti != oldWidget.pacchetti;
 }

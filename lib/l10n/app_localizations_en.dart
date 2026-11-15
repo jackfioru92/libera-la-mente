@@ -589,4 +589,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String addedWithTitle(String title) {
     return 'Added: $title';
   }
+
+  @override
+  String get segnalaTitolo => 'Something not working?';
+
+  @override
+  String get segnalaHint =>
+      'Write to me: you get me, not a support desk. If it\'s a bug I\'ll fix it.';
+
+  @override
+  String get segnalaAzione => 'Report a problem';
+
+  @override
+  String get segnalaOggetto => 'Oasi — something is wrong';
+
+  @override
+  String get segnalaInvito =>
+      'Tell me what happened: what you were doing and what you expected instead. The more precise you are, the sooner I can fix it.';
+
+  @override
+  String get segnalaAmbiente => 'Sent from';
+
+  @override
+  String segnalaNoMail(Object email) {
+    return 'No mail app on this phone. Write to me at $email';
+  }
+
+  @override
+  String get voiceNoneAiuto =>
+      'Tell me which language you need: I\'ll try to make it work.';
+
+  @override
+  String get packsOpen => 'Add sounds and scenes';
+
+  @override
+  String get packsOpenHint =>
+      'Singing bowl, gong, scenes of the East: a separate download, whenever you want.';
+
+  @override
+  String get packsTitle => 'Sounds and scenes';
+
+  @override
+  String get packsSubtitle =>
+      'Extra content, kept outside the app: it only downloads if you want it, so people who don’t never carry it around. It’s free like everything else.';
+
+  @override
+  String get packsDownload => 'Download';
+
+  @override
+  String get packsDownloading => 'Downloading…';
+
+  @override
+  String get packsInstalled => 'On your phone';
+
+  @override
+  String get packsRemove => 'Remove';
+
+  @override
+  String packsRemoveTitle(String nome) {
+    return 'Remove “$nome”?';
+  }
+
+  @override
+  String get packsRemoveBody =>
+      'The files are deleted from your phone. You can download them again whenever you want.';
+
+  @override
+  String packsSize(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get packsErrorNet =>
+      'I couldn’t download it. Check your connection and try again.';
+
+  @override
+  String get packsErrorCheck => 'The file arrived damaged. Try again.';
+
+  @override
+  String get packsErrorDisk => 'There isn’t enough space on your phone.';
+
+  @override
+  String get packsRetry => 'Try again';
+
+  @override
+  String get packsWhereSounds => 'They join the mixer, in the Listen tab.';
+
+  @override
+  String get packsWhereScenes => 'They join the scenes, in the Breathe tab.';
+
+  @override
+  String packsDone(String nome) {
+    return '“$nome” is on your phone.';
+  }
+
+  @override
+  String get packsThanksTitle => 'Thank you';
+
+  @override
+  String packsThanksBody(String nome) {
+    return '“$nome” is already on your phone and it’s yours: this panel unlocks nothing, it’s only a thank you. I make Oasi on my own, in my spare time, and it stays free and ad-free. If you feel like it, buy me a coffee.';
+  }
+
+  @override
+  String get packsSkip => 'Skip';
 }

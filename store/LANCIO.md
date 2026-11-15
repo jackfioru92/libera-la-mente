@@ -1,3 +1,23 @@
+# Lancio
+
+## ⚠️ Ordine del rilascio 1.3.0 (francese + pacchetti)
+
+1. **I file dei pacchetti su GitHub**, PRIMA di tutto:
+   `GITHUB_TOKEN=... tool/pubblica_pacchetti.sh` (stampa un 200 per file)
+2. **Il bundle in produzione**: `build/app/outputs/bundle/release/app-release.aab`
+   (1.3.0, codice 10 — il 9 e' gia' pubblicato)
+3. **Solo dopo**, la scheda francese su Play: testi pronti in
+   `store/traduzioni.csv`, colonna `fr-FR`
+
+Invertendo 1 e 2, chi aggiorna trova «Scarica» che non funziona.
+Invertendo 2 e 3, un francese legge una pagina in francese e installa
+un'app che il francese non ce l'ha: e' il percorso che produce una stella.
+
+La pubblicazione gestita e' **disattivata**: quel che passa la revisione va
+online da solo. Dettagli sui pacchetti in [PACCHETTI.md](PACCHETTI.md).
+
+---
+
 # Lancio — trovare il pubblico
 
 App pubblica su Play dal 22/10/2026 (solo Android), rinominata **Oasi** lo stesso giorno:
@@ -11,20 +31,82 @@ App pubblica su Play dal 22/10/2026 (solo Android), rinominata **Oasi** lo stess
 
 ---
 
-## 0. Mezz'ora che vale più di dieci post
+## 0. Dove siamo — aggiornato 05/11/2026
 
-Oggi la scheda ha **zero recensioni** e un titolo che non contiene **nessuna
-parola che la gente cerca**. In questo stato qualunque visita da Reddit o da un
-blog si perde: chi arriva vede un'app senza voti e non installa.
+I numeri veri, letti in Play Console (ultimi 28 giorni): **38 acquisizioni,
+27 installazioni attuali, 93,1% ancora attive, media 5,00★**. Quindi la
+premessa di ottobre («zero recensioni») non vale più, e nemmeno «10 download»:
+chi la installa la tiene.
 
-| # | Cosa | Perché |
+Il collo di bottiglia non è più la prima recensione, è il **numero** di
+recensioni: Play ordina i risultati di ricerca anche su quello, e finché sono
+poche Oasi la trova solo chi già la conosce. Per questo la v1.2.1 chiede la
+valutazione da dentro l'app (§ 0-bis).
+
+| # | Cosa | Stato |
 |---|---|---|
-| 1 | **Chiedi la recensione ai 12 tester** del test chiuso, uno per uno | Da 0 a 10 recensioni cambia il tasso di installazione più di qualunque post. È il collo di bottiglia vero. ⚠️ Chiedi la recensione, non le 5 stelle |
-| 2 | ✅ **Fatto il 22/10**: titolo `Oasi: respira e calma la mente` (30/30), EN `Oasi: box breathing and calm` | Il vecchio nome era il titolo italiano del libro del fondatore di Headspace (rischio marchio) e non conteneva nessuna parola cercata. Ora c'è *respira* e *calma*. ⚠️ Resta da aggiornare il titolo in Play Console: nel repo è già cambiato ovunque |
-| 3 | **Video di 30 s** nella scheda Play | Converte molto più degli screenshot, ed è lo stesso file che riusi su TikTok e Reels. Il quadrato che respira è già un video: basta registrare lo schermo |
-| 4 | Controlla che la scheda dica **nessun annuncio / nessun acquisto in-app** | È il tuo unico vero differenziatore contro Calm e Headspace, e Play lo mostra in automatico |
+| 1 | Chiedere la recensione ai tester del test chiuso | ⚠️ Da fare — ma **devono prima uscire dal programma di test chiuso**, altrimenti la recensione resta invisibile sulla scheda pubblica |
+| 2 | Titolo con le parole che la gente cerca | ✅ Fatto 22/10: `Oasi: respira e calma la mente` |
+| 3 | Video di 30 s nella scheda Play | ⚠️ Da fare — converte più degli screenshot, ed è lo stesso file per TikTok e Reels |
+| 4 | Scheda che dice «nessun annuncio / nessun acquisto in-app» | ✅ Play lo mostra già in automatico |
+| 5 | Spagnolo: interfaccia, 192 pillole, 160 titoli ASMR, voce guida, scheda Play | ✅ Fatto 05/11 |
+| 6 | Portoghese (Brasile): stesso giro completo | ✅ Fatto 05/11 — insieme allo spagnolo nella **v1.2.2** |
 
-Senza il punto 1 il resto è tempo buttato.
+### 0-bis. Cosa resta aperto sulla v1.2.2
+
+In Play Console la scheda è in **sei lingue** (it-IT, en-US, es-419, es-ES,
+pt-BR, pt-PT), testi controllati uno per uno, dichiarazione asset AI su «non
+etichettare», e le 8 modifiche sono **in revisione** da Google (09/11).
+
+⚠️ **Ma in produzione c'è ancora la 1.2.0**, che parla solo italiano e inglese.
+Se la scheda va live prima del bundle, un brasiliano legge una pagina in
+portoghese, installa, e trova l'app in italiano: è esattamente il percorso che
+produce una stella. **Il bundle va caricato prima, o insieme.**
+
+⚠️ pt-PT ha gli stessi testi di pt-BR, che sono **brasiliani** («celular»,
+«ônibus», «tela»). Un portoghese li capisce, ma li riconosce come stranieri;
+siccome anche dentro l'app riceve il portoghese brasiliano, la scelta è
+coerente. Se un giorno vale la pena, si adatta `store/listing_pt.md` in una
+variante europea.
+
+Due cose non le posso fare io:
+
+| Cosa | Perché tocca a te |
+|---|---|
+| **Caricare `app-release.aab` (63,5 MB, v1.2.2) in Produzione** — è il passo che blocca tutto | Lo strumento di caricamento si ferma a 10 MB |
+| Sostituire l'immagine in primo piano | Quella online dice ancora **«Libera la Mente»**; il file giusto è `store/feature-graphic-1024x500.png` (IT) e `-en.png` (EN). Il widget apre un selettore file di sistema, che non posso usare |
+
+### 0-ter. Le stelle: cosa si può fare e cosa no
+
+**Filtrare chi vota male non si può, e non è una questione di volontà.**
+L'API di Google non dice mai quante stelle ha messo l'utente — *«The API does
+not indicate whether the user reviewed or not, or even whether the review
+dialog was shown»*. La recensione va dritta a Play: non ci passa mai dalle
+mani, quindi non c'è niente da trattenere.
+
+E l'unico modo per approssimarlo — chiedere prima quante stelle metterebbero e
+mandare allo store solo i contenti — è **vietato esplicitamente**: *«Your app
+shouldn't ask the user any questions before or while presenting the rating
+card, including questions about their opinion (such as "Do you like the app?")
+or predictive questions (such as "Would you rate this app 5 stars")»*. Per Play
+è manipolazione delle valutazioni, e si paga con la rimozione dell'app.
+
+**Quello che si fa invece**, e che riduce le stelle basse per davvero:
+
+| | dove |
+|---|---|
+| una via di sfogo facile, **lontana dalla richiesta di voto** | card «Qualcosa non va?» nel diario, e sotto «nessuna voce per questa lingua» |
+| l'email arriva già scritta, con versione e sistema operativo in chiaro nel corpo | `lib/services/segnalazione.dart` |
+| sapere subito di una recensione bassa e poter rispondere | Play Console → Notifiche email → Recensioni a 1-2-3 stelle **attive** (09/11) |
+
+⚠️ Due prove impediscono di ricollegare le due cose per sbaglio: `review.dart`
+non può nominare la segnalazione, `segnalazione.dart` non può nominare il voto,
+e nessun testo delle traduzioni può chiedere un'opinione o delle stelle
+(`test/segnalazione_test.dart`).
+
+⚠️ La descrizione breve non può contenere parole di prezzo o promozione
+(«gratis», «free»): Play la rifiuta. Nella descrizione completa sono ammesse.
+Per questo le tre descrizioni brevi ora sono solo descrittive.
 
 ---
 

@@ -80,7 +80,7 @@ class _MixerSheet extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                for (final s in mixerSounds)
+                for (final s in mixer.suoni)
                   Row(
                     children: [
                       Icon(
@@ -94,7 +94,7 @@ class _MixerSheet extends StatelessWidget {
                       SizedBox(
                         width: 104,
                         child: Text(
-                          l.mixerSoundName(s.id),
+                          l.mixerSoundName(s.id, context.lang),
                           style: const TextStyle(fontSize: 13.5),
                         ),
                       ),

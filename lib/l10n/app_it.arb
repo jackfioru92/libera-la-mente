@@ -24,12 +24,10 @@
   "continueFree": "Continua gratis",
   "last4Weeks": "Ultime 4 settimane",
   "weekdayLetters": "LMMGVSD",
-
   "tabToday": "Oggi",
   "tabBreathe": "Respira",
   "tabListen": "Ascolta",
   "tabOasis": "Diario",
-
   "greetingNight": "Buonanotte",
   "greetingMorning": "Buongiorno",
   "greetingAfternoon": "Buon pomeriggio",
@@ -37,23 +35,26 @@
   "howDoYouFeel": "Come ti senti?",
   "quickStart": "Spegni la mente",
   "quickStartHint": "Un tocco: scena, respiro quadrato e un suono a caso.",
-
   "moodAnxious": "Ansioso",
   "moodSleepless": "Insonne",
   "moodOverloaded": "Sovraccarico",
   "moodRestless": "Agitato",
   "moodLow": "Giù di tono",
   "moodDistracted": "Distratto",
-
   "pillSave": "Salva",
   "pillUnsave": "Rimuovi dai salvati",
   "pillCopy": "Copia",
   "pillCopied": "Pillola copiata",
   "pillAnother": "Un'altra",
   "inspiredBy": "Ispirata a {source}",
-  "@inspiredBy": {"placeholders": {"source": {"type": "String"}}},
+  "@inspiredBy": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "yourPill": "La tua pillola",
-
   "phaseInhale": "Inspira",
   "phaseHold": "Trattieni",
   "phaseExhale": "Espira",
@@ -61,25 +62,69 @@
   "labelSide": "Lato",
   "labelMinutes": "Minuti",
   "secondsShort": "{n} s",
-  "@secondsShort": {"placeholders": {"n": {"type": "int"}}},
+  "@secondsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "noTimeLimit": "Senza limite di tempo",
   "sessionOf": "Sessione da {minutes} min",
-  "@sessionOf": {"placeholders": {"minutes": {"type": "int"}}},
+  "@sessionOf": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "cycleElapsed": "Ciclo {cycle} · {time}",
-  "@cycleElapsed": {"placeholders": {"cycle": {"type": "int"}, "time": {"type": "String"}}},
+  "@cycleElapsed": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "cycleRemaining": "Ciclo {cycle} · {time} rimanenti",
-  "@cycleRemaining": {"placeholders": {"cycle": {"type": "int"}, "time": {"type": "String"}}},
+  "@cycleRemaining": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sessionCompletedTitle": "Sessione completata",
   "sessionCompletedBody": "{cycles} cicli in {minutes} min.\nResta ancora un momento con questo respiro.",
-  "@sessionCompletedBody": {"placeholders": {"cycles": {"type": "int"}, "minutes": {"type": "int"}}},
+  "@sessionCompletedBody": {
+    "placeholders": {
+      "cycles": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "thanks": "Grazie",
   "soundButton": "Suono",
   "start": "Inizia",
   "stop": "Ferma",
-
   "listenSubtitle": "Suoni ASMR da YouTube, divisi per categoria. Continuano mentre respiri.",
   "videoCount": "{count, plural, =1{1 video} other{{count} video}}",
-  "@videoCount": {"placeholders": {"count": {"type": "int"}}},
+  "@videoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noVideosHere": "Nessun video qui.",
   "removeVideoTitle": "Rimuovere il video?",
   "cancel": "Annulla",
@@ -87,7 +132,6 @@
   "chooseSound": "Scegli un suono",
   "favAdd": "Salva nei preferiti",
   "favRemove": "Rimuovi dai preferiti",
-
   "catBarber": "ASMR Barbiere",
   "catBarberDesc": "Forbici, rasoio, pennello da barba",
   "catJapan": "Barbiere giapponese",
@@ -124,7 +168,6 @@
   "catLofiDesc": "Beat lenti per studiare o dormire",
   "catMine": "I miei video",
   "catMineDesc": "Link YouTube che hai aggiunto tu",
-
   "sceneDawn": "Alba lenta",
   "sceneRain": "Pioggia alla finestra",
   "sceneForest": "Foresta nella nebbia",
@@ -133,19 +176,35 @@
   "sceneLavender": "Campo di lavanda",
   "sceneColors": "Colori",
   "scenePhoto": "Foto",
-
   "sleepsIn": "Si spegne tra {time}",
-  "@sleepsIn": {"placeholders": {"time": {"type": "String"}}},
+  "@sleepsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "minutesShort": "{n} min",
-  "@minutesShort": {"placeholders": {"n": {"type": "int"}}},
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "sleepTimerTooltip": "Timer di spegnimento",
   "sleepOff": "Spento",
   "nMinutes": "{n} minuti",
-  "@nMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "@nMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "oneHour": "1 ora",
   "oneHourHalf": "1 ora e mezza",
   "close": "Chiudi",
-
   "oasisTitle": "Il mio diario",
   "statSessions": "sessioni",
   "statMinutes": "minuti",
@@ -199,5 +258,68 @@
   "linkNotRecognized": "Link YouTube non riconosciuto",
   "addedNoTitle": "Aggiunto (titolo non disponibile: verifica che sia incorporabile)",
   "addedWithTitle": "Aggiunto: {title}",
-  "@addedWithTitle": {"placeholders": {"title": {"type": "String"}}}
+  "@addedWithTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "segnalaTitolo": "Qualcosa non va?",
+  "segnalaHint": "Scrivimi: rispondo io, non un servizio clienti. Se è un difetto lo sistemo.",
+  "segnalaAzione": "Segnala un problema",
+  "segnalaOggetto": "Oasi — qualcosa non va",
+  "segnalaInvito": "Raccontami cosa è successo: cosa stavi facendo e cosa ti aspettavi invece. Più sei preciso, prima lo sistemo.",
+  "segnalaAmbiente": "Inviato da",
+  "segnalaNoMail": "Nessuna app di posta su questo telefono. Scrivimi a {email}",
+  "voiceNoneAiuto": "Scrivimi quale lingua ti serve: provo a farla funzionare.",
+  "packsOpen": "Aggiungi suoni e sfondi",
+  "packsOpenHint": "Campana tibetana, gong, scene d'Oriente: si scaricano a parte, quando vuoi.",
+  "packsTitle": "Suoni e sfondi",
+  "packsSubtitle": "Contenuti in più, fuori dall'app: si scaricano solo se li vuoi, così chi non li vuole non se li porta dietro. Sono gratis come tutto il resto.",
+  "packsDownload": "Scarica",
+  "packsDownloading": "Scarico…",
+  "packsInstalled": "Sul telefono",
+  "packsRemove": "Rimuovi",
+  "packsRemoveTitle": "Rimuovere «{nome}»?",
+  "@packsRemoveTitle": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "packsRemoveBody": "I file vengono cancellati dal telefono. Puoi riscaricarli quando vuoi.",
+  "packsSize": "{mb} MB",
+  "@packsSize": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "packsErrorNet": "Non sono riuscito a scaricare. Controlla la connessione e riprova.",
+  "packsErrorCheck": "Il file è arrivato danneggiato. Riprova.",
+  "packsErrorDisk": "Non c’è abbastanza spazio sul telefono.",
+  "packsRetry": "Riprova",
+  "packsWhereSounds": "Entrano nel mixer, nella scheda Ascolta.",
+  "packsWhereScenes": "Entrano fra le scene, nella scheda Respira.",
+  "packsDone": "«{nome}» è sul telefono.",
+  "@packsDone": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "packsThanksTitle": "Grazie",
+  "packsThanksBody": "«{nome}» è già sul telefono ed è tuo: questo pannello non sblocca niente, è solo un grazie. Oasi la faccio da solo, nel tempo libero, e resta gratis e senza pubblicità. Se ti va, offrimi un caffè.",
+  "@packsThanksBody": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "packsSkip": "Salta"
 }

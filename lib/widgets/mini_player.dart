@@ -135,7 +135,7 @@ class _MixerRow extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                '${l.mixerActive} · ${mixer.active.map((s) => l.mixerSoundName(s.id)).join(', ')}',
+                '${l.mixerActive} · ${mixer.active.map((s) => l.mixerSoundName(s.id, context.lang)).join(', ')}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 12.5),

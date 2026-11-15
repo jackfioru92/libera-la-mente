@@ -590,4 +590,108 @@ class AppLocalizationsIt extends AppLocalizations {
   String addedWithTitle(String title) {
     return 'Aggiunto: $title';
   }
+
+  @override
+  String get segnalaTitolo => 'Qualcosa non va?';
+
+  @override
+  String get segnalaHint =>
+      'Scrivimi: rispondo io, non un servizio clienti. Se è un difetto lo sistemo.';
+
+  @override
+  String get segnalaAzione => 'Segnala un problema';
+
+  @override
+  String get segnalaOggetto => 'Oasi — qualcosa non va';
+
+  @override
+  String get segnalaInvito =>
+      'Raccontami cosa è successo: cosa stavi facendo e cosa ti aspettavi invece. Più sei preciso, prima lo sistemo.';
+
+  @override
+  String get segnalaAmbiente => 'Inviato da';
+
+  @override
+  String segnalaNoMail(Object email) {
+    return 'Nessuna app di posta su questo telefono. Scrivimi a $email';
+  }
+
+  @override
+  String get voiceNoneAiuto =>
+      'Scrivimi quale lingua ti serve: provo a farla funzionare.';
+
+  @override
+  String get packsOpen => 'Aggiungi suoni e sfondi';
+
+  @override
+  String get packsOpenHint =>
+      'Campana tibetana, gong, scene d\'Oriente: si scaricano a parte, quando vuoi.';
+
+  @override
+  String get packsTitle => 'Suoni e sfondi';
+
+  @override
+  String get packsSubtitle =>
+      'Contenuti in più, fuori dall\'app: si scaricano solo se li vuoi, così chi non li vuole non se li porta dietro. Sono gratis come tutto il resto.';
+
+  @override
+  String get packsDownload => 'Scarica';
+
+  @override
+  String get packsDownloading => 'Scarico…';
+
+  @override
+  String get packsInstalled => 'Sul telefono';
+
+  @override
+  String get packsRemove => 'Rimuovi';
+
+  @override
+  String packsRemoveTitle(String nome) {
+    return 'Rimuovere «$nome»?';
+  }
+
+  @override
+  String get packsRemoveBody =>
+      'I file vengono cancellati dal telefono. Puoi riscaricarli quando vuoi.';
+
+  @override
+  String packsSize(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get packsErrorNet =>
+      'Non sono riuscito a scaricare. Controlla la connessione e riprova.';
+
+  @override
+  String get packsErrorCheck => 'Il file è arrivato danneggiato. Riprova.';
+
+  @override
+  String get packsErrorDisk => 'Non c’è abbastanza spazio sul telefono.';
+
+  @override
+  String get packsRetry => 'Riprova';
+
+  @override
+  String get packsWhereSounds => 'Entrano nel mixer, nella scheda Ascolta.';
+
+  @override
+  String get packsWhereScenes => 'Entrano fra le scene, nella scheda Respira.';
+
+  @override
+  String packsDone(String nome) {
+    return '«$nome» è sul telefono.';
+  }
+
+  @override
+  String get packsThanksTitle => 'Grazie';
+
+  @override
+  String packsThanksBody(String nome) {
+    return '«$nome» è già sul telefono ed è tuo: questo pannello non sblocca niente, è solo un grazie. Oasi la faccio da solo, nel tempo libero, e resta gratis e senza pubblicità. Se ti va, offrimi un caffè.';
+  }
+
+  @override
+  String get packsSkip => 'Salta';
 }

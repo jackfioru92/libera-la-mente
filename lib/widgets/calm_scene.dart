@@ -5,6 +5,20 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n_ext.dart';
 import '../models/models.dart';
 import '../services/app_scope.dart';
+import '../services/pacchetti.dart';
+
+/// L'immagine di una scena, da qualunque parte arrivi: dagli asset dell'app
+/// o dalla cartella di un pacchetto scaricato. Null se la scena e' solo
+/// gradiente, o se il pacchetto non c'e' (piu').
+ImageProvider? immagineScena(
+  CalmSceneDef scena,
+  SceneImages images,
+  GestorePacchetti pacchetti,
+) {
+  if (!scena.foto) return null;
+  if (scena.pacchetto != null) return pacchetti.immagineScena(scena);
+  return images.has(scena.asset) ? AssetImage(scena.asset) : null;
+}
 
 /// Sfondo "vivo": gradiente + nuvole morbide che fluttuano lentamente.
 /// [breath] (0..1) fa espandere e illuminare la scena a ritmo del respiro.
@@ -43,8 +57,8 @@ class _CalmSceneState extends State<CalmScene>
 
   @override
   Widget build(BuildContext context) {
-    final images = AppScope.of(context).images;
-    final hasImage = widget.scene.foto && images.has(widget.scene.asset);
+    final scope = AppScope.of(context);
+    final immagine = immagineScena(widget.scene, scope.images, scope.pacchetti);
 
     return RepaintBoundary(
       child: AnimatedBuilder(
@@ -60,13 +74,13 @@ class _CalmSceneState extends State<CalmScene>
                   breath: widget.breath,
                 ),
               ),
-              if (hasImage)
+              if (immagine != null)
                 Transform.scale(
                   scale: 1.02 + 0.05 * widget.breath,
                   child: Opacity(
                     opacity: 0.85,
-                    child: Image.asset(
-                      widget.scene.asset,
+                    child: Image(
+                      image: immagine,
                       fit: BoxFit.cover,
                       gaplessPlayback: true,
                     ),
@@ -80,7 +94,7 @@ class _CalmSceneState extends State<CalmScene>
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     stops: const [0, 0.45, 1],
-                    colors: hasImage
+                    colors: immagine != null
                         ? [
                             Colors.black.withValues(alpha: widget.dim * 0.9),
                             Colors.black.withValues(alpha: widget.dim * 0.55),
@@ -170,11 +184,12 @@ class SceneDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasImage = scene.foto && AppScope.of(context).images.has(scene.asset);
+    final scope = AppScope.of(context);
+    final immagine = immagineScena(scene, scope.images, scope.pacchetti);
     final l = context.l10n;
     return Tooltip(
       message:
-          '${l.sceneName(scene.baseId)} · ${scene.foto ? l.scenePhoto : l.sceneColors}',
+          '${l.sceneName(scene.baseId, context.lang)} · ${scene.foto ? l.scenePhoto : l.sceneColors}',
       child: GestureDetector(
         onTap: onTap,
         child: AnimatedContainer(
@@ -184,12 +199,9 @@ class SceneDot extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             // Con l'immagine IA disponibile il pallino ne mostra la miniatura.
-            image: hasImage
-                ? DecorationImage(
-                    image: AssetImage(scene.asset),
-                    fit: BoxFit.cover,
-                  )
-                : null,
+            image: immagine == null
+                ? null
+                : DecorationImage(image: immagine, fit: BoxFit.cover),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

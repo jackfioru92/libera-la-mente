@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Lavoro di contatto con blog e redazioni: indirizzi e bozze di email.
+# Il repository e' pubblico, e la lista di chi contattare con quali parole
+# non ha motivo di starci dentro.
+/store/link_gmail*
+/store/SITI_MEDITAZIONE.md

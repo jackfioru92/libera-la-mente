@@ -3,6 +3,7 @@ import 'package:calma_la_mente/l10n/app_localizations.dart';
 import 'package:calma_la_mente/screens/oasi_screen.dart';
 import 'package:calma_la_mente/services/app_scope.dart';
 import 'package:calma_la_mente/services/asmr_player.dart';
+import 'package:calma_la_mente/services/pacchetti.dart';
 import 'package:calma_la_mente/services/prefs.dart';
 import 'package:calma_la_mente/services/sound_mixer.dart';
 import 'package:calma_la_mente/services/voice_guide.dart';
@@ -25,6 +26,7 @@ void main() {
         images: const SceneImages.none(),
         voice: VoiceGuide(),
         mixer: SoundMixer(loadVolumes: () => null, saveVolumes: (_) {}),
+        pacchetti: GestorePacchetti(),
         child: const MaterialApp(
           locale: Locale('it'),
           supportedLocales: AppLocalizations.supportedLocales,

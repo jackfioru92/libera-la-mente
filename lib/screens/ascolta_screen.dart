@@ -182,7 +182,7 @@ class _MixerCard extends StatelessWidget {
                           Text(
                             mixer.isActive
                                 ? mixer.active
-                                      .map((s) => l.mixerSoundName(s.id))
+                                      .map((s) => l.mixerSoundName(s.id, context.lang))
                                       .join(' · ')
                                 : l.mixerCardDesc,
                             maxLines: 2,

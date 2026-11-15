@@ -3,12 +3,18 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
-/// Un suono del mixer: loop locale in assets/mixer, sintetizzato (nessun
-/// copyright), funziona offline e a schermo spento.
+/// Un suono del mixer: loop sintetizzato (nessun copyright), funziona offline
+/// e a schermo spento.
+///
+/// Sta dentro l'app (`assets/mixer/`) oppure arriva da un pacchetto
+/// scaricato, e allora [pacchetto] dice da quale: il file e' su disco e il
+/// percorso lo risolve `GestorePacchetti`.
 class MixerSound {
-  const MixerSound(this.id, this.icon);
+  const MixerSound(this.id, this.icon, {this.pacchetto});
   final String id;
   final IconData icon;
+  final String? pacchetto;
+  bool get scaricato => pacchetto != null;
   String get asset => 'assets/mixer/$id.m4a';
 }
 
@@ -32,7 +38,12 @@ const Map<String, Map<String, double>> mixerPresets = {
 /// Mixer: un [AudioPlayer] per suono, tutti in loop, volumi indipendenti.
 /// Può suonare insieme al video YouTube.
 class SoundMixer extends ChangeNotifier {
-  SoundMixer({required this.loadVolumes, required this.saveVolumes}) {
+  SoundMixer({
+    required this.loadVolumes,
+    required this.saveVolumes,
+    this.suoniExtra = _nessunSuono,
+    this.percorsoFile,
+  }) {
     _volumes = {for (final s in mixerSounds) s.id: 0.0};
     final saved = loadVolumes();
     if (saved != null) {
@@ -47,6 +58,19 @@ class SoundMixer extends ChangeNotifier {
   final Map<String, double>? Function() loadVolumes;
   final void Function(Map<String, double>) saveVolumes;
 
+  /// I suoni che arrivano dai pacchetti gia' scaricati. E' una funzione e non
+  /// una lista perche' l'elenco cambia mentre l'app gira: uno si scarica, un
+  /// altro si cancella.
+  final List<MixerSound> Function() suoniExtra;
+
+  /// Dove sta su disco il file di un suono scaricato. Null = non installato,
+  /// e allora quel suono non si puo' suonare.
+  final String? Function(MixerSound)? percorsoFile;
+
+  /// Tutti i suoni suonabili adesso: quelli dentro l'app piu' quelli
+  /// scaricati.
+  List<MixerSound> get suoni => [...mixerSounds, ...suoniExtra()];
+
   late final Map<String, double> _volumes;
   final Map<String, AudioPlayer> _players = {};
   bool _playing = false;
@@ -57,30 +81,55 @@ class SoundMixer extends ChangeNotifier {
 
   /// Suoni con volume > 0.
   List<MixerSound> get active =>
-      mixerSounds.where((s) => (_volumes[s.id] ?? 0) > 0).toList();
+      suoni.where((s) => (_volumes[s.id] ?? 0) > 0).toList();
 
   bool get isActive => _playing && active.isNotEmpty;
 
-  Future<AudioPlayer> _player(MixerSound s) async {
+  Future<AudioPlayer?> _player(MixerSound s) async {
     var p = _players[s.id];
     if (p != null) return p;
+    String? file;
+    if (s.scaricato) {
+      file = percorsoFile?.call(s);
+      // Pacchetto non installato (o cancellato mentre suonava): meglio
+      // niente che un player che va in errore a ogni play.
+      if (file == null) return null;
+    }
     p = AudioPlayer();
     _players[s.id] = p;
     try {
       await p.setLoopMode(LoopMode.one);
-      await p.setAsset(s.asset);
+      if (file != null) {
+        await p.setFilePath(file);
+      } else {
+        await p.setAsset(s.asset);
+      }
     } catch (e) {
       debugPrint('SoundMixer: ${s.id}: $e');
     }
     return p;
   }
 
+  /// Butta via il player di un suono: si chiama quando il pacchetto che lo
+  /// conteneva viene cancellato, se no resta aperto un file che non c'e' piu'.
+  Future<void> dimentica(Iterable<String> ids) async {
+    for (final id in ids) {
+      final p = _players.remove(id);
+      if (p != null) await p.dispose();
+      _volumes.remove(id);
+    }
+    saveVolumes(_volumes);
+    notifyListeners();
+  }
+
   Future<void> setVolume(String id, double v) async {
-    final sound = mixerSounds.firstWhere((s) => s.id == id);
+    final sound = suoni.where((s) => s.id == id).firstOrNull;
+    if (sound == null) return;
     _volumes[id] = v.clamp(0, 1);
     notifyListeners();
     saveVolumes(_volumes);
     final p = await _player(sound);
+    if (p == null) return;
     await p.setVolume(_volumes[id]!);
     if (_volumes[id]! > 0) {
       if (_playing && !p.playing) p.play();
@@ -92,7 +141,7 @@ class SoundMixer extends ChangeNotifier {
   Future<void> applyPreset(String id) async {
     final preset = mixerPresets[id];
     if (preset == null) return;
-    for (final s in mixerSounds) {
+    for (final s in suoni) {
       await setVolume(s.id, preset[s.id] ?? 0);
     }
     if (!_playing) await play();
@@ -103,6 +152,7 @@ class SoundMixer extends ChangeNotifier {
     notifyListeners();
     for (final s in active) {
       final p = await _player(s);
+      if (p == null) continue;
       await p.setVolume(_volumes[s.id]!);
       p.play();
     }
@@ -120,7 +170,7 @@ class SoundMixer extends ChangeNotifier {
 
   Future<void> clear() async {
     await stop();
-    for (final s in mixerSounds) {
+    for (final s in suoni) {
       _volumes[s.id] = 0;
     }
     saveVolumes(_volumes);
@@ -147,3 +197,5 @@ class SoundMixer extends ChangeNotifier {
 
   static String encodeVolumes(Map<String, double> v) => jsonEncode(v);
 }
+
+List<MixerSound> _nessunSuono() => const [];

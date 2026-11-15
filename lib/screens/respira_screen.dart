@@ -9,6 +9,7 @@ import '../l10n/l10n_ext.dart';
 import '../services/app_scope.dart';
 import '../services/haptics.dart';
 import '../services/prefs.dart';
+import '../services/review.dart';
 import '../services/voice_guide.dart';
 import '../theme.dart';
 import '../widgets/asmr_picker.dart';
@@ -181,6 +182,10 @@ class _RespiraScreenState extends State<RespiraScreen>
       if (mounted && !_scope!.prefs.supportAsked) {
         await _scope!.prefs.setSupportAsked();
         if (mounted) await showSupportSheet(context);
+      } else if (mounted) {
+        // Dalla terza sessione in poi, e di rado: la finestra di Play per il
+        // voto. Mai nello stesso momento del pannello del contributo.
+        await ReviewService.maybeAsk(_scope!.prefs);
       }
     }
   }

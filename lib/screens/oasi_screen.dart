@@ -11,6 +11,8 @@ import '../l10n/l10n_ext.dart';
 import '../models/models.dart';
 import '../services/app_scope.dart';
 import '../services/prefs.dart';
+import '../services/segnalazione.dart';
+import 'pacchetti_screen.dart';
 import '../services/voice_guide.dart';
 import '../services/youtube_oembed.dart';
 import '../theme.dart';
@@ -19,7 +21,13 @@ import '../widgets/pill_card.dart';
 import '../widgets/video_tile.dart';
 
 /// Lingue selezionabili in Oasi: codice → nome nella lingua stessa.
-const Map<String, String> kLanguageNames = {'it': 'Italiano', 'en': 'English'};
+const Map<String, String> kLanguageNames = {
+  'it': 'Italiano',
+  'en': 'English',
+  'es': 'Español',
+  'pt': 'Português',
+  'fr': 'Français',
+};
 
 class OasiScreen extends StatelessWidget {
   const OasiScreen({super.key});
@@ -57,7 +65,11 @@ class OasiScreen extends StatelessWidget {
               const SizedBox(height: 16),
               _StatsCard(prefs: prefs),
               const SizedBox(height: 12),
+              const _PacchettiCard(),
+              const SizedBox(height: 12),
               const _DonateCard(),
+              const SizedBox(height: 12),
+              const SegnalaCard(),
 
               _Section(
                 title: l.savedPills,
@@ -473,10 +485,28 @@ class _VoiceSheet extends StatelessWidget {
                 RadioListTile<String>(value: '', title: Text(l.voiceAuto)),
                 if (voices.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      l.voiceNone,
-                      style: const TextStyle(color: AppColors.muted),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.voiceNone,
+                          style: const TextStyle(color: AppColors.muted),
+                        ),
+                        const SizedBox(height: 6),
+                        // Qui l'app sta ammettendo di non funzionare per
+                        // questa lingua: e' il momento in cui scrivere
+                        // all'autore ha piu' senso che lasciare una stella.
+                        TextButton(
+                          onPressed: () => apriSegnalazione(context),
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(0, 32),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          child: Text(l.voiceNoneAiuto),
+                        ),
+                      ],
                     ),
                   ),
                 if (voices.isNotEmpty && voices.every((v) => v.quality < 2))
@@ -577,16 +607,12 @@ class _DonateCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              IconButton(
-                tooltip: l.contactMe,
-                onPressed: () => launchUrl(
-                  Uri(
-                    scheme: 'mailto',
-                    path: kContactEmail,
-                    queryParameters: {'subject': 'Oasi'},
-                  ),
+              Builder(
+                builder: (ctx) => IconButton(
+                  tooltip: l.contactMe,
+                  onPressed: () => apriSegnalazione(ctx),
+                  icon: const Icon(Icons.mail_outline, color: AppColors.accent),
                 ),
-                icon: const Icon(Icons.mail_outline, color: AppColors.accent),
               ),
             ],
           ),
@@ -832,6 +858,158 @@ class _Hint extends StatelessWidget {
           color: AppColors.muted,
           fontSize: 13,
           height: 1.4,
+        ),
+      ),
+    );
+  }
+}
+
+/// Apre il client di posta con una segnalazione gia' scritta.
+///
+/// Se sul telefono non c'e' un'app di posta lo dice e mostra l'indirizzo:
+/// un bottone che non fa niente e' peggio di nessun bottone.
+Future<void> apriSegnalazione(BuildContext context) async {
+  final l = context.l10n;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final ok = await Segnalazione.apri(
+    oggetto: l.segnalaOggetto,
+    invito: l.segnalaInvito,
+    etichettaAmbiente: l.segnalaAmbiente,
+  );
+  if (!ok) {
+    messenger?.showSnackBar(
+      SnackBar(content: Text(l.segnalaNoMail(kContactEmail))),
+    );
+  }
+}
+
+/// «Qualcosa non va?» — la via di sfogo per chi si trova male.
+///
+/// ⚠️ Sta qui, nel diario, e NON accanto alla richiesta di valutazione: le
+/// regole di Play vietano di chiedere all'utente la sua opinione prima della
+/// finestra di voto, e di proporre la recensione solo a chi e' contento.
+/// Vedi il commento in `lib/services/segnalazione.dart`.
+class SegnalaCard extends StatelessWidget {
+  const SegnalaCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 14, 10, 14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        color: Colors.white.withValues(alpha: 0.04),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.sentiment_dissatisfied_outlined,
+            color: Colors.white.withValues(alpha: 0.55),
+            size: 22,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.segnalaTitolo,
+                  style: const TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  l.segnalaHint,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    height: 1.35,
+                    color: Colors.white.withValues(alpha: 0.62),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: () => apriSegnalazione(context),
+            child: Text(l.segnalaAzione),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// La porta verso «Suoni e sfondi». Sta in alto nel Diario perche' se non si
+/// vede nessuno scopre che esistono contenuti in piu'.
+class _PacchettiCard extends StatelessWidget {
+  const _PacchettiCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final gestore = AppScope.of(context).pacchetti;
+    return ListenableBuilder(
+      listenable: gestore,
+      builder: (context, _) => Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const PacchettiScreen()),
+          ),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              color: AppColors.surface2,
+              border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.library_music_outlined,
+                  color: AppColors.accent,
+                  size: 22,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.packsOpen,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        gestore.quantiInstallati > 0
+                            ? l.packsInstalled
+                            : l.packsOpenHint,
+                        style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 12,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right,
+                  color: AppColors.muted,
+                  size: 20,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -10,6 +10,7 @@ import 'l10n/app_localizations.dart';
 import 'screens/home_shell.dart';
 import 'services/app_scope.dart';
 import 'services/asmr_player.dart';
+import 'services/pacchetti.dart';
 import 'services/prefs.dart';
 import 'services/sound_mixer.dart';
 import 'services/voice_guide.dart';
@@ -33,7 +34,17 @@ Future<void> main() async {
   final images = await SceneImages.load();
   final voiceAssets = await VoiceGuide.scanAssets();
   debugPrint('Voice clips: ${voiceAssets.length}');
-  runApp(CalmaApp(prefs: prefs, images: images, voiceAssets: voiceAssets));
+  // I pacchetti si leggono da disco prima del primo frame: se si leggessero
+  // dopo, chi ne ha uno installato vedrebbe per un istante la lista senza le
+  // sue scene e i suoi suoni.
+  final pacchetti = GestorePacchetti();
+  await pacchetti.carica();
+  runApp(CalmaApp(
+    prefs: prefs,
+    images: images,
+    voiceAssets: voiceAssets,
+    pacchetti: pacchetti,
+  ));
 }
 
 class CalmaApp extends StatefulWidget {
@@ -41,11 +52,13 @@ class CalmaApp extends StatefulWidget {
     super.key,
     required this.prefs,
     required this.images,
+    required this.pacchetti,
     this.voiceAssets = const {},
   });
 
   final AppPrefs prefs;
   final SceneImages images;
+  final GestorePacchetti pacchetti;
   final Set<String> voiceAssets;
 
   @override
@@ -61,6 +74,8 @@ class _CalmaAppState extends State<CalmaApp> {
     loadVolumes: () => SoundMixer.decodeVolumes(widget.prefs.mixerVolumesRaw),
     saveVolumes: (v) =>
         widget.prefs.setMixerVolumesRaw(SoundMixer.encodeVolumes(v)),
+    suoniExtra: () => widget.pacchetti.suoniDisponibili,
+    percorsoFile: widget.pacchetti.percorsoSuono,
   );
 
   @override
@@ -139,6 +154,7 @@ class _CalmaAppState extends State<CalmaApp> {
       images: widget.images,
       voice: _voice,
       mixer: _mixer,
+      pacchetti: widget.pacchetti,
       child: ListenableBuilder(
         listenable: widget.prefs,
         builder: (context, _) {

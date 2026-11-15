@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/models.dart';
 import '../services/app_scope.dart';
+import '../services/pacchetti.dart';
 
 /// Scene visive (nomi tradotti in lib/l10n/app_*.arb, chiavi scene*). Ogni scena ha un gradiente procedurale (sempre disponibile)
 /// e, se presente in `assets/images/scene_<id>.jpg`, un'immagine generata con
@@ -63,14 +64,22 @@ List<CalmSceneDef> sceneFoto(SceneImages images) => [
     if (images.has(s.asset)) s.conFoto,
 ];
 
-/// Tutte le scene selezionabili: prima i colori, poi le foto.
-List<CalmSceneDef> tutteLeScene(SceneImages images) => [
+/// Tutte le scene selezionabili: prima i colori, poi le foto incluse
+/// nell'app, poi quelle dei pacchetti gia' scaricati.
+List<CalmSceneDef> tutteLeScene(SceneImages images, [GestorePacchetti? pack]) => [
   ...scene,
   ...sceneFoto(images),
+  ...?pack?.sceneDisponibili,
 ];
 
-CalmSceneDef scenaById(String id, SceneImages images) =>
-    tutteLeScene(images)
+/// La scena salvata nelle preferenze.
+///
+/// Se il pacchetto che la conteneva e' stato cancellato, l'id non si trova
+/// piu' e si torna alla prima scena: meglio uno sfondo diverso che una
+/// schermata vuota.
+CalmSceneDef scenaById(String id, SceneImages images,
+        [GestorePacchetti? pack]) =>
+    tutteLeScene(images, pack)
         .firstWhere((s) => s.id == id, orElse: () => scene.first);
 
 /// Stati d'animo per la schermata Oggi.
