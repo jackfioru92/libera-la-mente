@@ -153,7 +153,7 @@ class GestorePacchetti extends ChangeNotifier {
       for (final voce in p.voci) {
         final firma = firme['${p.id}/${voce.file}'];
         if (firma == null) throw const _Guasto(ErrorePacchetto.integrita);
-        final nomeRemoto = '${p.id}__${voce.file}';
+        final nomeRemoto = nomeRemotoPacchetto(p.id, voce.file);
         void avanza(int n) {
           _progresso[p.id] = totale == 0 ? 0 : (fatti + n) / totale;
           notifyListeners();

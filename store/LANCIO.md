@@ -1,20 +1,21 @@
 # Lancio
 
-## ⚠️ Ordine del rilascio 1.3.0 (francese + pacchetti)
+## Rilascio 1.3.0 (francese + pacchetti)
 
-1. **I file dei pacchetti su GitHub**, PRIMA di tutto:
-   `GITHUB_TOKEN=... tool/pubblica_pacchetti.sh` (stampa un 200 per file)
-2. **Il bundle in produzione**: `build/app/outputs/bundle/release/app-release.aab`
-   (1.3.0, codice 10 — il 9 e' gia' pubblicato)
-3. **Solo dopo**, la scheda francese su Play: testi pronti in
-   `store/traduzioni.csv`, colonna `fr-FR`
+1. **Il bundle in produzione**: `build/app/outputs/bundle/release/app-release.aab`
+   (1.3.0, codice 10 — il 9 è già pubblicato). Note di versione per lingua in
+   `store/traduzioni.csv`.
+2. Le schede **francesi** (fr-FR e fr-CA) sono in revisione dal 15/11.
+3. Quando la 1.3.0 è live, ripassare le descrizioni delle altre quattro lingue
+   dai CSV: quelle su Play sono rimaste indietro — l'italiano dice ancora
+   «In italiano, inglese e spagnolo», senza il portoghese.
 
-Invertendo 1 e 2, chi aggiorna trova «Scarica» che non funziona.
-Invertendo 2 e 3, un francese legge una pagina in francese e installa
-un'app che il francese non ce l'ha: e' il percorso che produce una stella.
+I file dei pacchetti **non** vanno caricati da nessuna parte: stanno nel
+repository e l'app li prende da lì. Prima di pubblicare, `tool/verifica_pacchetti.sh`.
+Dettagli in [PACCHETTI.md](PACCHETTI.md).
 
-La pubblicazione gestita e' **disattivata**: quel che passa la revisione va
-online da solo. Dettagli sui pacchetti in [PACCHETTI.md](PACCHETTI.md).
+La pubblicazione gestita è **disattivata**: quel che passa la revisione va
+online da solo.
 
 ---
 

@@ -15,7 +15,8 @@ basta caricare i file e rilasciare un'app che li elenchi.
 | catalogo (nomi, icone, colori) | `lib/data/pacchetti.dart` |
 | scaricamento e verifica | `lib/services/pacchetti.dart` |
 | schermata | `lib/screens/pacchetti_screen.dart` |
-| caricamento su GitHub | `tool/pubblica_pacchetti.sh` |
+| controllo prima di pubblicare | `tool/verifica_pacchetti.sh` |
+| spostamento su una release (alternativa) | `tool/pubblica_pacchetti.sh` |
 
 Nessun campione audio e nessuna foto di terzi: tutto generato qui, come i
 loop del mixer già nell'app. Niente licenze da inseguire.
@@ -29,34 +30,34 @@ e fallisce sul telefono.
 
 ## Dove sono ospitati
 
-Fra gli allegati di una release del repository pubblico
-`jackfioru92/libera-la-mente`, tag `pacchetti-v1`. HTTPS, CDN, nessun server
-da mantenere, nessun costo. L'indirizzo sta in `kPacchettiBaseUrl`
-(`lib/config.dart`).
+Nel repository pubblico stesso (`store/pacchetti/`), serviti da
+raw.githubusercontent. HTTPS, nessun server, nessun costo e — la cosa che
+conta di più — **nessun passo manuale prima di pubblicare una versione**:
+basta che il commit sia pushato.
 
-Gli allegati di una release stanno in una cartella piatta, quindi il nome
-remoto è `<pacchetto>__<file>`: `oriente_suoni__campana.m4a`.
-
-Spostarli altrove è una riga di `config.dart`. L'app verifica comunque
-l'impronta SHA‑256 di ogni file, quindi **l'host non è un punto di fiducia**:
-uno che servisse un file diverso verrebbe rifiutato.
-
-## ⚠️ L'ordine del rilascio conta
+L'indirizzo in `kPacchettiBaseUrl` è fissato a un **commit**, non a un ramo:
+così non si rompe nemmeno spostando la cartella o riscrivendo la storia.
 
 ```bash
-# 1. PRIMA i file, se no chi aggiorna trova «Scarica» che non funziona
-GITHUB_TOKEN=ghp_... tool/pubblica_pacchetti.sh
-
-# lo script stampa un 200 per ogni file: controllare che ci siano tutti
-
-# 2. POI l'app
-flutter build appbundle --release
+tool/verifica_pacchetti.sh
 ```
 
-Invertendo i due passi, per il tempo che passa fra la pubblicazione dell'app
-e il caricamento dei file, ogni utente che prova a scaricare un pacchetto
-legge «Controlla la connessione e riprova» — e il problema non è la sua
-connessione.
+Scarica ogni file dall'indirizzo che l'app ha compilato dentro e ne ricontrolla
+l'impronta. Da lanciare prima di ogni pubblicazione.
+
+⚠️ **Rigenerando i contenuti servono tre cose, in quest'ordine**: rilanciare
+`genera_firme_pacchetti.py`, committare e pushare i file nuovi, aggiornare il
+commit dentro `kPacchettiBaseUrl`. Saltandone una, l'app scarica i file vecchi,
+l'impronta non torna e l'utente legge «il file è arrivato danneggiato».
+`verifica_pacchetti.sh` se ne accorge subito.
+
+⚠️ **raw.githubusercontent non è una CDN per il pubblico**: GitHub lo tollera
+per volumi piccoli, non per servire contenuti a migliaia di installazioni.
+Quando l'app cresce, i file vanno spostati fra gli allegati di una release
+(`tool/pubblica_pacchetti.sh`, già pronto) o su un host statico qualunque: si
+cambiano `kPacchettiBaseUrl` e `nomeRemotoPacchetto` in `lib/config.dart`, due
+righe. L'impronta si verifica comunque, quindi l'host non è mai un punto di
+fiducia.
 
 ## Il pannello delle donazioni
 
@@ -79,7 +80,8 @@ diventano rosse — verificato.
 3. aggiungere il `Pacchetto` in `lib/data/pacchetti.dart` (nomi nelle cinque
    lingue: c'è una prova che lo controlla) e, se sono suoni o scene, le voci
    in `suoniDaiPacchetti` / `sceneDaiPacchetti`
-4. `tool/pubblica_pacchetti.sh`, poi la build
+4. committare e pushare, poi aggiornare il commit in `kPacchettiBaseUrl`
+5. `tool/verifica_pacchetti.sh`, poi la build
 
 ## Dove finiscono sul telefono
 

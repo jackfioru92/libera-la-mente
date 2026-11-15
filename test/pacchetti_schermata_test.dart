@@ -22,9 +22,7 @@ Future<List<int>> Function(String, void Function(int)) daDisco(
         {bool guasto = false}) =>
     (nomeRemoto, avanza) async {
       if (guasto) throw const SocketException('rete finta giu_');
-      final pezzi = nomeRemoto.split('__');   // <pacchetto>__<file>
-      final dati = File('store/pacchetti/${pezzi[0]}/${pezzi[1]}')
-          .readAsBytesSync();
+      final dati = File('store/pacchetti/$nomeRemoto').readAsBytesSync();
       avanza(dati.length);
       return dati;
     };

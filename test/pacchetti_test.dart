@@ -22,8 +22,9 @@ const _uno = Pacchetto(
   ],
 );
 
-/// Serve i file su localhost. `rompi` fa arrivare un contenuto diverso da
-/// quello atteso, `cade` chiude la connessione a meta'.
+/// Serve i file su localhost, con gli stessi percorsi dell'host vero.
+/// `rompi` fa arrivare un contenuto diverso da quello atteso, `cade` chiude
+/// la connessione a meta'.
 class _Finto {
   _Finto(this.contenuti);
   final Map<String, List<int>> contenuti;
@@ -36,7 +37,7 @@ class _Finto {
     _server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     _server.listen((r) async {
       richieste++;
-      final nome = r.uri.pathSegments.last;
+      final nome = r.uri.pathSegments.join('/');
       if (cade.contains(nome)) {
         await r.response.close().catchError((_) {});
         r.response.detachSocket().then((s) => s.destroy()).catchError((_) {});
@@ -78,7 +79,7 @@ void main() {
 
   group('scaricare un pacchetto', () {
     test('i file arrivano e il pacchetto risulta installato', () async {
-      final finto = _Finto({'prova__a.bin': a, 'prova__b.bin': b});
+      final finto = _Finto({'prova/a.bin': a, 'prova/b.bin': b});
       final g = GestorePacchetti(
         cartella: tmp,
         baseUrl: await finto.avvia(),
@@ -95,8 +96,8 @@ void main() {
     });
 
     test('un file con l_impronta sbagliata viene rifiutato', () async {
-      final finto = _Finto({'prova__a.bin': a, 'prova__b.bin': b});
-      finto.rompi.add('prova__b.bin');
+      final finto = _Finto({'prova/a.bin': a, 'prova/b.bin': b});
+      finto.rompi.add('prova/b.bin');
       final g = GestorePacchetti(
         cartella: tmp,
         baseUrl: await finto.avvia(),
@@ -113,7 +114,7 @@ void main() {
         () async {
       // Un pacchetto installato a meta' e' peggio di uno assente: l'app
       // mostrerebbe una scena che poi non si apre.
-      final finto = _Finto({'prova__a.bin': a});
+      final finto = _Finto({'prova/a.bin': a});
       final g = GestorePacchetti(
         cartella: tmp,
         baseUrl: await finto.avvia(),
@@ -145,7 +146,7 @@ void main() {
     });
 
     test('riscaricare dopo un errore ripulisce l_errore', () async {
-      final finto = _Finto({'prova__a.bin': a});
+      final finto = _Finto({'prova/a.bin': a});
       final g = GestorePacchetti(
         cartella: tmp,
         baseUrl: await finto.avvia(),
@@ -154,7 +155,7 @@ void main() {
       await g.scarica(_uno);
       expect(g.stato('prova'), StatoPacchetto.errore);
 
-      finto.contenuti['prova__b.bin'] = b;
+      finto.contenuti['prova/b.bin'] = b;
       expect(await g.scarica(_uno), isTrue);
       expect(g.errore('prova'), isNull);
       expect(g.stato('prova'), StatoPacchetto.installato);
@@ -164,7 +165,7 @@ void main() {
 
   group('eliminare', () {
     test('toglie i file e lo stato', () async {
-      final finto = _Finto({'prova__a.bin': a, 'prova__b.bin': b});
+      final finto = _Finto({'prova/a.bin': a, 'prova/b.bin': b});
       final g = GestorePacchetti(
         cartella: tmp,
         baseUrl: await finto.avvia(),

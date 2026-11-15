@@ -31,13 +31,30 @@ final String kDonateUrl = Uri.https('www.paypal.com', '/cgi-bin/webscr', {
 
 /// Da dove si scaricano i pacchetti di suoni e sfondi.
 ///
-/// Sono ospitati fra gli allegati di una release GitHub del repository
-/// pubblico dell'app: HTTPS, nessun server da tenere in piedi, nessun costo.
-/// Il nome remoto e' `<pacchetto>__<file>` perche' gli allegati di una
-/// release stanno tutti nella stessa cartella piatta.
+/// Sono i file che stanno nel repository pubblico dell'app, serviti da
+/// raw.githubusercontent: HTTPS, nessun server da tenere in piedi, nessun
+/// costo, e soprattutto nessun passo manuale prima di una pubblicazione.
 ///
-/// Per spostarli altrove basta cambiare questa riga: l'app verifica comunque
-/// l'impronta SHA-256 di ogni file (vedi lib/data/pacchetti_firme.dart),
-/// quindi un host che servisse un file diverso verrebbe rifiutato.
+/// L'indirizzo e' fissato a un COMMIT, non a un ramo: cosi' non puo' rompersi
+/// se un giorno la cartella viene spostata o la storia riscritta. Rigenerando
+/// i contenuti va aggiornato anche questo (insieme a pacchetti_firme.dart).
+///
+/// ⚠️ raw.githubusercontent non e' una CDN per il pubblico: GitHub lo tollera
+/// per volumi piccoli. Se l'app cresce, i file vanno spostati fra gli
+/// allegati di una release (c'e' gia' tool/pubblica_pacchetti.sh) o su un
+/// host statico qualunque: cambia questa riga e [nomeRemotoPacchetto].
+/// L'app verifica comunque l'impronta SHA-256 di ogni file (vedi
+/// lib/data/pacchetti_firme.dart), quindi l'host non e' un punto di fiducia:
+/// uno che servisse un file diverso verrebbe rifiutato.
 const String kPacchettiBaseUrl =
-    'https://github.com/jackfioru92/libera-la-mente/releases/download/pacchetti-v1/';
+    'https://raw.githubusercontent.com/jackfioru92/libera-la-mente/'
+    'db409ca43fd96044e4a2094abe11a272d76c2ab7/store/pacchetti/';
+
+/// Come si chiama un file del pacchetto sull'host.
+///
+/// Qui ricalca le cartelle del repository. Gli allegati di una release GitHub
+/// invece stanno tutti insieme, senza cartelle: passando a quelli, questa
+/// diventa `'${idPacchetto}__$file'` (ed e' il nome che compone
+/// tool/pubblica_pacchetti.sh).
+String nomeRemotoPacchetto(String idPacchetto, String file) =>
+    '$idPacchetto/$file';
