@@ -3,15 +3,37 @@
 ## Rilascio 1.3.0 (francese + pacchetti)
 
 1. **Il bundle in produzione**: `build/app/outputs/bundle/release/app-release.aab`
-   (1.3.0, codice 10 — il 9 è già pubblicato). Note di versione per lingua in
-   `store/traduzioni.csv`.
-2. Le schede **francesi** (fr-FR e fr-CA) sono in revisione dal 15/11.
+   (1.3.0, **codice 11**). Note di versione per lingua in `store/traduzioni.csv`.
+
+   > Il 10 è saltato di proposito. Un bundle della 1.3.0 col codice 10 era stato
+   > costruito il 16/11 e non si è potuto accertare se fosse già stato caricato:
+   > la pagina pubblica mostra la 1.2.2, ma un bundle **in revisione** non si
+   > vede da fuori. Play rifiuta un codice già usato e accetta senza problemi un
+   > numero più alto, quindi salire a 11 non costa niente mentre insistere sul 10
+   > può voler dire caricare 61 MB a mano per due volte. I buchi nella
+   > numerazione sono ammessi.
+2. Le schede **francesi** (fr-FR e fr-CA) sono **pubblicate**: dal 20/11 Play
+   serve `Oasi : respirer et s'apaiser`. Le schermate francesi per ora ereditano
+   quelle italiane.
 3. Quando la 1.3.0 è live, ripassare le descrizioni delle altre quattro lingue
    dai CSV: quelle su Play sono rimaste indietro — l'italiano dice ancora
-   «In italiano, inglese e spagnolo», senza il portoghese.
+   «In italiano, inglese e spagnolo», senza portoghese né francese.
 
 I file dei pacchetti **non** vanno caricati da nessuna parte: stanno nel
-repository e l'app li prende da lì. Prima di pubblicare, `tool/verifica_pacchetti.sh`.
+repository e l'app li prende da lì.
+
+Prima di caricare, due controlli che si rifiutano di passare a vuoto:
+
+```
+bash tool/verifica_pacchetti.sh    # i 10 file si scaricano e le impronte tornano
+python3 tool/verifica_aab.py       # cosa c'e' davvero dentro il bundle
+```
+
+Il secondo legge i valori attesi da `pubspec.yaml` e da `lib/config.dart`, non
+li ha scritti dentro, e controlla versione, codice, le clip francesi, che i file
+dei pacchetti siano rimasti fuori e che l'indirizzo sia quello giusto.
+Le note di versione pronte da incollare: `python3` sul CSV, oppure prendile da
+`store/traduzioni.csv`, riga «Release notes».
 Dettagli in [PACCHETTI.md](PACCHETTI.md).
 
 La pubblicazione gestita è **disattivata**: quel che passa la revisione va

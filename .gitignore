@@ -52,3 +52,8 @@ app.*.map.json
 # non ha motivo di starci dentro.
 /store/link_gmail*
 /store/SITI_MEDITAZIONE.md
+
+# Note di versione pronte da incollare su Play: si rigenerano dal CSV
+# delle traduzioni, quindi tenerle anche qui vorrebbe dire due copie che
+# prima o poi dicono cose diverse.
+/store/note_versione_*.txt
