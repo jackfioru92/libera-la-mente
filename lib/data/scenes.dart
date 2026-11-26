@@ -66,10 +66,16 @@ List<CalmSceneDef> sceneFoto(SceneImages images) => [
 
 /// Tutte le scene selezionabili: prima i colori, poi le foto incluse
 /// nell'app, poi quelle dei pacchetti gia' scaricati.
-List<CalmSceneDef> tutteLeScene(SceneImages images, [GestorePacchetti? pack]) => [
+///
+/// [pack] e' obbligatorio di proposito. Era opzionale, e il risultato e' stato
+/// che in tutti e quattro i punti che disegnano le scene l'ho dimenticato: le
+/// scene scaricate non comparivano mai nell'elenco, senza che niente si
+/// lamentasse. Un parametro che si puo' omettere e' un parametro che prima o
+/// poi viene omesso.
+List<CalmSceneDef> tutteLeScene(SceneImages images, GestorePacchetti pack) => [
   ...scene,
   ...sceneFoto(images),
-  ...?pack?.sceneDisponibili,
+  ...pack.sceneDisponibili,
 ];
 
 /// La scena salvata nelle preferenze.
@@ -77,8 +83,7 @@ List<CalmSceneDef> tutteLeScene(SceneImages images, [GestorePacchetti? pack]) =>
 /// Se il pacchetto che la conteneva e' stato cancellato, l'id non si trova
 /// piu' e si torna alla prima scena: meglio uno sfondo diverso che una
 /// schermata vuota.
-CalmSceneDef scenaById(String id, SceneImages images,
-        [GestorePacchetti? pack]) =>
+CalmSceneDef scenaById(String id, SceneImages images, GestorePacchetti pack) =>
     tutteLeScene(images, pack)
         .firstWhere((s) => s.id == id, orElse: () => scene.first);
 

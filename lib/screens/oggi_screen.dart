@@ -58,7 +58,7 @@ class _OggiScreenState extends State<OggiScreen> {
     final calmanti = asmrCategorie.where((c) => c.calmante).toList();
     final cat = calmanti[_rnd.nextInt(calmanti.length)];
     final video = _randomVideo(cat.id);
-    final tutte = tutteLeScene(scope.images);
+    final tutte = tutteLeScene(scope.images, scope.pacchetti);
     final s = tutte[_rnd.nextInt(tutte.length)];
     await scope.prefs.setSceneId(s.id);
     if (video != null) {
@@ -80,16 +80,19 @@ class _OggiScreenState extends State<OggiScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final prefs = AppScope.of(context).prefs;
+    final scope = AppScope.of(context);
+    final prefs = scope.prefs;
     final l = context.l10n;
+    // Si ascolta anche il gestore pacchetti: quando ne arriva uno, lo sfondo
+    // scelto puo' diventare disponibile e la schermata deve ridisegnarsi.
     return ListenableBuilder(
-      listenable: prefs,
+      listenable: Listenable.merge([prefs, scope.pacchetti]),
       builder: (context, _) {
         return Stack(
           fit: StackFit.expand,
           children: [
             CalmScene(
-              scene: scenaById(prefs.sceneId, AppScope.of(context).images),
+              scene: scenaById(prefs.sceneId, scope.images, scope.pacchetti),
               dim: 0.45,
             ),
             SafeArea(

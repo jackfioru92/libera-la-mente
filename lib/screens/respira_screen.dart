@@ -206,10 +206,10 @@ class _RespiraScreenState extends State<RespiraScreen>
     final l = context.l10n;
 
     return ListenableBuilder(
-      listenable: prefs,
+      listenable: Listenable.merge([prefs, scope.pacchetti]),
       builder: (context, _) {
-        final scena = scenaById(prefs.sceneId, scope.images);
-        final sceltaScene = tutteLeScene(scope.images);
+        final scena = scenaById(prefs.sceneId, scope.images, scope.pacchetti);
+        final sceltaScene = tutteLeScene(scope.images, scope.pacchetti);
         final side = prefs.sideSeconds;
 
         return Stack(
