@@ -118,6 +118,7 @@
   "sceneLavender": "Lavender field",
   "sceneColors": "Colours",
   "scenePhoto": "Photo",
+  "sceneScaricate": "Extra",
   "sleepsIn": "Stops in {time}",
   "minutesShort": "{n} min",
   "sleepTimerTooltip": "Sleep timer",

@@ -5,7 +5,7 @@
 /// Tenuta allineata a `pubspec.yaml` da una prova
 /// (`test/segnalazione_test.dart`): senza, una segnalazione direbbe
 /// la versione sbagliata e manderebbe a cercare un difetto gia' corretto.
-const String kAppVersion = '1.3.0';
+const String kAppVersion = '1.3.1';
 
 /// Email dell'autore: usata per le donazioni PayPal e per il contatto.
 const String kContactEmail = 'fgiacomo92@gmail.com';

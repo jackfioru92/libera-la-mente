@@ -34,11 +34,14 @@ class OasiScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final prefs = AppScope.of(context).prefs;
+    final scope = AppScope.of(context);
+    final prefs = scope.prefs;
     final l = context.l10n;
     return SafeArea(
       child: ListenableBuilder(
-        listenable: prefs,
+        // Anche il gestore pacchetti: appena ne arriva uno, la riga degli
+        // sfondi scaricati deve comparire senza riaprire l'app.
+        listenable: Listenable.merge([prefs, scope.pacchetti]),
         builder: (context, _) {
           final tutteLePillole = [...pillole, ...prefs.customPills];
           final pilloleSalvate = tutteLePillole
@@ -193,6 +196,17 @@ class OasiScreen extends StatelessWidget {
                       _SceneRow(
                         label: l.scenePhoto,
                         scenes: sceneFoto(AppScope.of(context).images),
+                        prefs: prefs,
+                      ),
+                    ],
+                    // Gli sfondi arrivati da un pacchetto: se mancassero qui,
+                    // si scaricherebbero senza poterli scegliere.
+                    if (AppScope.of(context).pacchetti.sceneDisponibili
+                        .isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      _SceneRow(
+                        label: l.sceneScaricate,
+                        scenes: AppScope.of(context).pacchetti.sceneDisponibili,
                         prefs: prefs,
                       ),
                     ],

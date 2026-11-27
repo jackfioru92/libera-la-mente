@@ -176,6 +176,10 @@
   "sceneLavender": "Campo di lavanda",
   "sceneColors": "Colori",
   "scenePhoto": "Foto",
+  "sceneScaricate": "Extra",
+  "@sceneScaricate": {
+    "description": "Riga degli sfondi arrivati da un pacchetto scaricato"
+  },
   "sleepsIn": "Si spegne tra {time}",
   "@sleepsIn": {
     "placeholders": {

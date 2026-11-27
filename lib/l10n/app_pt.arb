@@ -118,6 +118,7 @@
   "sceneLavender": "Campo de lavanda",
   "sceneColors": "Cores",
   "scenePhoto": "Foto",
+  "sceneScaricate": "Extra",
   "sleepsIn": "Para em {time}",
   "minutesShort": "{n} min",
   "sleepTimerTooltip": "Timer para dormir",

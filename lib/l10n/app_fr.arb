@@ -118,6 +118,7 @@
   "sceneLavender": "Champ de lavande",
   "sceneColors": "Couleurs",
   "scenePhoto": "Photo",
+  "sceneScaricate": "Extra",
   "sleepsIn": "S'arrête dans {time}",
   "minutesShort": "{n} min",
   "sleepTimerTooltip": "Minuteur d'arrêt",

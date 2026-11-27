@@ -812,6 +812,12 @@ abstract class AppLocalizations {
   /// **'Foto'**
   String get scenePhoto;
 
+  /// Riga degli sfondi arrivati da un pacchetto scaricato
+  ///
+  /// In it, this message translates to:
+  /// **'Extra'**
+  String get sceneScaricate;
+
   /// No description provided for @sleepsIn.
   ///
   /// In it, this message translates to:

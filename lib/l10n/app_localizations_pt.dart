@@ -390,6 +390,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scenePhoto => 'Foto';
 
   @override
+  String get sceneScaricate => 'Extra';
+
+  @override
   String sleepsIn(String time) {
     return 'Para em $time';
   }
